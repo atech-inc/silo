@@ -1,4 +1,7 @@
 package com.silo.warehouse_management.repository;
 
-public class ProductRepository {
+import com.silo.warehouse_management.entity.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ProductRepository extends JpaRepository<Product, Integer> {
 }
