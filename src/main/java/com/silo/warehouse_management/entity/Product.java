@@ -4,13 +4,16 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 public class Product {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private int productId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer productId;
+    @Column(nullable = false)
     private String productName;
+    @Column(unique = true, nullable = false)
     private String sku;
     private String description;
     private double costPrice;
@@ -21,12 +24,17 @@ public class Product {
     private LocalDateTime createdAt;
 
     @ManyToOne
-    @JoinColumn(name = "category_id")
+    @JoinColumn(name = "categoryId")
     private Category category;
 
     @ManyToOne
     @JoinColumn(name = "supplierId")
     private Supplier supplier;
+
+    @OneToMany(mappedBy = "product")
+    private List<StockMovement> stockMovementList;
+
+    public Product(){};
 
 
     public Product(int productId, String productName, String sku, String description, double costPrice, double sellingPrice, int quantityInStock, int minimumStockLevel, LocalDateTime createdAt, Category category, Supplier supplier) {
@@ -129,5 +137,13 @@ public class Product {
 
     public void setSupplier(Supplier supplier) {
         this.supplier = supplier;
+    }
+
+    public List<StockMovement> getStockMovementList() {
+        return stockMovementList;
+    }
+
+    public void setStockMovementList(List<StockMovement> stockMovementList) {
+        this.stockMovementList = stockMovementList;
     }
 }

@@ -9,8 +9,8 @@ import java.util.List;
 @Entity
 public class Supplier {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private int supplierId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer supplierId;
     private String supplierName;
     private String companyName;
     private String email;
@@ -21,6 +21,8 @@ public class Supplier {
 
     @OneToMany(mappedBy = "supplier")
     private List<Product> product;
+
+    public Supplier(){};
 
     public Supplier(int supplierId, String supplierName, String companyName, String email, String phoneNumber, String address, LocalDateTime createdAt, List<Product> product) {
         this.supplierId = supplierId;

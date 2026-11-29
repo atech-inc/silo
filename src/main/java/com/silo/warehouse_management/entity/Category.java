@@ -9,8 +9,10 @@ import java.util.List;
 @Entity
 public class Category {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private int categoryId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer categoryId;
+
+    @Column(unique = true, nullable = false)
     private String categoryName;
 
     @CreationTimestamp
@@ -19,22 +21,24 @@ public class Category {
     @OneToMany(mappedBy = "category")
     private List<Product> products;
 
-    public Category(int categoryId, String categoryName, LocalDateTime createdAt, List<Product> products) {
-        this.categoryId = categoryId;
+    public Category(){};
+
+    public Category( String categoryName, LocalDateTime createdAt, List<Product> products) {
+
         this.categoryName = categoryName;
         this.createdAt = createdAt;
         this.products = products;
     }
 
-    public int getCategoryId() {
+    public Integer getCategoryId() {
         return categoryId;
     }
 
-    public void setCategoryId(int categoryId) {
+    public void setCategoryId(Integer categoryId) {
         this.categoryId = categoryId;
     }
 
-    public String getCategoryName() {
+    public  String getCategoryName() {
         return categoryName;
     }
 
