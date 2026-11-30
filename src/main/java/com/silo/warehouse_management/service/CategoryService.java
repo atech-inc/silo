@@ -12,7 +12,7 @@ public class CategoryService {
    @Autowired
     private CategoryRepository categoryRepository;
 
-   public Category createCategory(Category category){
+   public Category createCategories(Category category){
 //       IS THE NAME MISSING OR BLANK
        if(category.getCategoryName() == null || category.getCategoryName().trim().isEmpty()){
            throw new IllegalArgumentException("Category Name required");
@@ -25,7 +25,8 @@ public class CategoryService {
        return categoryRepository.save(category);
    }
 
-   public List<Category> getAllCategory(){
+//   TO FETCH ALL CATEGORIES
+   public List<Category> getAllCategories(){
        return categoryRepository.findAll();
    }
 

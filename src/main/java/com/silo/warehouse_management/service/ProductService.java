@@ -20,25 +20,28 @@ public class ProductService {
     @Autowired
     private SupplierRepository supplierRepository;
 
-//    METHOS TO CREATE A PRODUCT
+// ============   METHOD TO CREATE A PRODUCT ============ //
     public Product createProduct(Product product){
+//        CHECK IF THE NAME GIVEN IS EMPTY
         if(product.getProductName() == null || product.getProductName().trim().isEmpty()){
             throw new IllegalArgumentException("Product Name Required");
         }
 
+//        CHECK IF THE SELLING PRICE GIVEN IS GREATER THEN ZERO
        if(product.getSellingPrice() <= 0){
            throw new IllegalArgumentException("Selling price must be greater than zero");
        }
 
+//       CHECK IF THE COST PRICE GIVEN IS NEGATIVE
        if(product.getCostPrice() < 0){
            throw new IllegalArgumentException("Cost price cannot be negative");
        }
-
 //       TO CHECK IF CATEGORY EXSIST
        if(product.getCategory() == null){
          throw new IllegalArgumentException("Category must not be emty");
       }
 
+//       TO FIND A CATEGORY(BY ITS ID)
        Category realCategory = categoryRepository.findById(product.getCategory().getCategoryId())
                 .orElseThrow(() -> new IllegalArgumentException("Category not found"));
         product.setCategory(realCategory);
@@ -47,43 +50,49 @@ public class ProductService {
         if(product.getSupplier() == null){
             throw new IllegalArgumentException("Supplier is empty");
         }
-
+//TO FIND A SUPPLIER(BY ITS ID)
         Supplier realSUpplier = supplierRepository.findById(product.getSupplier().getSupplierId())
                         .orElseThrow(() -> new IllegalArgumentException("Supplier not found"));
         product.setSupplier(realSUpplier);
 
 
+//        TO MAKE SURE QUANTITY IS ALWAYS ZERO
         product.setQuantityInStock(0);
 
 
+//        TO SAVE AND RETURN THE PRODUCT
         return productRepository.save(product);
     }
 
 
-//    METHOD TO GET ALL PRODUCTS
+// ============   METHOD TO GET ALL PRODUCTS =========== //
     public List<Product> getAllProduct(){
         return productRepository.findAll();
     }
 
-//    METHOD TO FIND LOW STOCK PRODUCTS
+// ============   METHOD TO FIND LOW STOCK PRODUCTS ========== //
     public List<Product> lowStockProducts(){
         return productRepository.findLowStockProducts();
     }
 
 
-//    METHOD TO UPDATE A PRODUCT
+// ==============   METHOD TO UPDATE A PRODUCT ========== //
     public Product updateProduct(Product product){
+//        TO FIND THE EXISTING PRODUCT
         Product existing = productRepository.findById(product.getProductId())
                 .orElseThrow(() -> new IllegalArgumentException("product not found"));
 
+//        TO CHECK IF THE UPDATED PRODUCT NAME IS EMPTY
         if(product.getProductName() == null || product.getProductName().trim().isEmpty()){
             throw new IllegalArgumentException("Product Name required");
         }
 
+//        TO CHECK IF THE UPDATED COST PRICE GIVEN IS NEGATIVE
         if(product.getCostPrice() < 0 ){
             throw new IllegalArgumentException("Cost Price Cannot Be Negative");
         }
 
+//        TO CHECK IF THE UPDATED SELLINGN PRICE GIVEN IS ZERO
         if(product.getSellingPrice() <= 0){
             throw new IllegalArgumentException("Selling Price Cannot be zero");
         }
@@ -92,7 +101,7 @@ public class ProductService {
         if(product.getCategory() == null){
             throw new IllegalArgumentException("Category must not be emty");
         }
-
+//            TO FIND A CATEGORY(BY ITS ID)
         Category realCategory = categoryRepository.findById(product.getCategory().getCategoryId())
                 .orElseThrow(() -> new IllegalArgumentException("Category not found"));
 
@@ -101,12 +110,12 @@ public class ProductService {
         if(product.getSupplier() == null){
             throw new IllegalArgumentException("Supplier is empty");
         }
-
+//        TO FIND THE SUPPLIER(BY ITS ID)
         Supplier realSupplier = supplierRepository.findById(product.getSupplier().getSupplierId())
                 .orElseThrow(() -> new IllegalArgumentException("Supplier not found"));
 
 
-
+//        TO COPY THE UPDATED PRPODUCT DETAILS INTO THE EXISITNG PRODUCT
         existing.setProductName(product.getProductName());
         existing.setDescription(product.getDescription());
         existing.setCostPrice(product.getCostPrice());
@@ -116,6 +125,7 @@ public class ProductService {
         existing.setSupplier(realSupplier);
         existing.setSku(product.getSku());
 
+//        TO SAVE AND RETURN THE PRODUCT
         return productRepository.save(existing);
     }
 

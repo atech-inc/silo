@@ -21,8 +21,10 @@ public class StockMovementService {
     private UserRepository userRepository;
 
 
+// ============  METHOD TO CREATE A STOCKMOVEMENT =========== //
     @Transactional
     public StockMovement createStockMovement(StockMovement stockMovement){
+
         if(stockMovement.getQuantity() <= 0){
             throw new IllegalArgumentException("Quantity must be greater than zero");
         }

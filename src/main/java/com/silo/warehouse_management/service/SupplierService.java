@@ -12,18 +12,20 @@ public class SupplierService {
     @Autowired
     private SupplierRepository supplierRepository;
 
+
+// ============   METHOD TO CREATE A SUPPLIER ========== //
     public Supplier createSupplier(Supplier supplier){
-//        IS THE NAME MISSSING OR BLANK
+//        TO CHECK IF THE SUPPLIER NAME GIVEN IS EMPTY
         if(supplier.getSupplierName() == null || supplier.getSupplierName().trim().isEmpty()){
             throw new IllegalArgumentException("Supplier name is required");
         }
-
 
 //        RETURN AND SAVE
         return supplierRepository.save(supplier);
     }
 
 
+// ============  METHOD TO GET ALL SUPPLIERS ========== //
     public List<Supplier> getAllSupplier(){
         return supplierRepository.findAll();
     }
