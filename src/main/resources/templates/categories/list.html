@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Categories</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <h1>Categories</h1>
+
+    <div th:if="${success}" th:text="${success}" class="alert alert-success"></div>
+    <div th:if="${error}" th:text="${error}" class="alert alert-error"></div>
+
+    <div class="toolbar">
+        <a class="btn" th:href="@{/categories/new}">+ Add category</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>ID</th><th>Name</th></tr>
+            <tr th:each="c : ${categories}">
+                <td th:text="${c.categoryId}"></td>
+                <td th:text="${c.categoryName}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(categories)}">
+                <td colspan="2" class="empty">No categories yet.</td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

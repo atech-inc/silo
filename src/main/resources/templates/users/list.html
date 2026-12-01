@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Users</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <h1>Users</h1>
+
+    <div th:if="${success}" th:text="${success}" class="alert alert-success"></div>
+    <div th:if="${error}" th:text="${error}" class="alert alert-error"></div>
+
+    <div class="toolbar">
+        <a class="btn" th:href="@{/users/new}">+ Add user</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>ID</th><th>First name</th><th>Last name</th><th>Email</th></tr>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.userId}"></td>
+                <td th:text="${u.firstName}"></td>
+                <td th:text="${u.lastName}"></td>
+                <td th:text="${u.email}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(users)}">
+                <td colspan="4" class="empty">No users yet.</td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

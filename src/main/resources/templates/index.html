@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Warehouse</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <h1>Warehouse Management</h1>
+    <div class="cards">
+        <a class="card" th:href="@{/categories}">Categories</a>
+        <a class="card" th:href="@{/suppliers}">Suppliers</a>
+        <a class="card" th:href="@{/products}">Products</a>
+        <a class="card" th:href="@{/products/low-stock}">Low Stock</a>
+        <a class="card" th:href="@{/movements}">Stock Movements</a>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Stock Movements</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <h1>Stock Movements</h1>
+
+    <div th:if="${success}" th:text="${success}" class="alert alert-success"></div>
+    <div th:if="${error}" th:text="${error}" class="alert alert-error"></div>
+
+    <div class="toolbar">
+        <a class="btn" th:href="@{/movements/new}">+ Record movement</a>
+        <a class="btn btn-light" th:href="@{/products}">Products</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Date</th><th>Product</th><th>Type</th><th>Qty</th>
+                <th>Reference</th><th>Notes</th><th>By</th>
+            </tr>
+            <tr th:each="m : ${movements}">
+                <td th:text="${#temporals.format(m.movementDate, 'yyyy-MM-dd HH:mm')}"></td>
+                <td th:text="${m.product.productName}"></td>
+                <td>
+                        <span class="badge" th:text="${m.movementType}"
+                              th:classappend="${m.movementType.name() == 'STOCK_IN'} ? 'badge-in' : 'badge-out'"></span>
+                </td>
+                <td th:text="${m.quantity}"></td>
+                <td th:text="${m.referenceNumber}"></td>
+                <td th:text="${m.notes}"></td>
+                <td th:text="${m.user.firstName + ' ' + m.user.lastName}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(movements)}">
+                <td colspan="7" class="empty">No movements yet.</td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

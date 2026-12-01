@@ -59,11 +59,11 @@ public class StockMovement {
         this.user = user;
     }
 
-    public int getMovementId() {
+    public Integer getMovementId() {
         return movementId;
     }
 
-    public void setMovementId(int movementId) {
+    public void setMovementId(Integer movementId) {
         this.movementId = movementId;
     }
 

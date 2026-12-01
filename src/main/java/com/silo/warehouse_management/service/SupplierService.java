@@ -26,7 +26,7 @@ public class SupplierService {
 
 
 // ============  METHOD TO GET ALL SUPPLIERS ========== //
-    public List<Supplier> getAllSupplier(){
+    public List<Supplier> getAllSuppliers(){
         return supplierRepository.findAll();
     }
 }

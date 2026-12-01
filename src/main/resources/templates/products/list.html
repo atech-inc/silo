@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <h1 th:text="${title}">Products</h1>
+
+    <div th:if="${success}" th:text="${success}" class="alert alert-success"></div>
+    <div th:if="${error}" th:text="${error}" class="alert alert-error"></div>
+
+    <div class="toolbar">
+        <a class="btn" th:href="@{/products/new}">+ Add product</a>
+        <a class="btn btn-light" th:href="@{/products}">All</a>
+        <a class="btn btn-light" th:href="@{/products/low-stock}">Low stock</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Name</th><th>Category</th><th>Supplier</th>
+                <th>Cost</th><th>Selling</th><th>In stock</th><th>Min level</th><th></th>
+            </tr>
+            <!-- th:classappend adds the "low" class only when stock is at or below the minimum -->
+            <tr th:each="p : ${products}"
+                th:classappend="${p.quantityInStock <= p.minimumStockLevel} ? 'low'">
+                <td th:text="${p.productName}"></td>
+                <td th:text="${p.category.categoryName}"></td>
+                <td th:text="${p.supplier.supplierName}"></td>
+                <td th:text="${p.costPrice}"></td>
+                <td th:text="${p.sellingPrice}"></td>
+                <td th:text="${p.quantityInStock}"></td>
+                <td th:text="${p.minimumStockLevel}"></td>
+                <td><a class="btn btn-light btn-small" th:href="@{/products/{id}/edit(id=${p.productId})}">Edit</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(products)}">
+                <td colspan="8" class="empty">No products found.</td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

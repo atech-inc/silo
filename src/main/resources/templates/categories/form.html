@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>New Category</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <h1>New Category</h1>
+
+    <div th:if="${error}" th:text="${error}" class="alert alert-error"></div>
+
+    <form class="form-card" th:action="@{/categories/save}" th:object="${category}" method="post">
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" th:field="*{categoryName}">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn">Save</button>
+            <a class="btn btn-light" th:href="@{/categories}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

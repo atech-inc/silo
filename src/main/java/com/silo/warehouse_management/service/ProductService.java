@@ -98,8 +98,8 @@ public class ProductService {
         }
 
   //       TO CHECK IF CATEGORY EXSIST
-        if(product.getCategory() == null){
-            throw new IllegalArgumentException("Category must not be emty");
+        if(product.getCategory() == null || product.getCategory().getCategoryId() == null){
+            throw new IllegalArgumentException("Category must not be empty");
         }
 //            TO FIND A CATEGORY(BY ITS ID)
         Category realCategory = categoryRepository.findById(product.getCategory().getCategoryId())
@@ -107,8 +107,8 @@ public class ProductService {
 
 
 //      TO CHECK IF SUPPLIER EXIST
-        if(product.getSupplier() == null){
-            throw new IllegalArgumentException("Supplier is empty");
+        if (product.getSupplier() == null || product.getSupplier().getSupplierId() <= 0) {
+            throw new IllegalArgumentException("Supplier must be selected");
         }
 //        TO FIND THE SUPPLIER(BY ITS ID)
         Supplier realSupplier = supplierRepository.findById(product.getSupplier().getSupplierId())
@@ -129,5 +129,8 @@ public class ProductService {
         return productRepository.save(existing);
     }
 
-
+    public Product getProductById(Integer id) {
+        return productRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Product not found"));
+    }
 }

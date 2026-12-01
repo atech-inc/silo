@@ -12,7 +12,7 @@ public class CategoryService {
    @Autowired
     private CategoryRepository categoryRepository;
 
-   public Category createCategories(Category category){
+   public Category createCategory(Category category){
 //       IS THE NAME MISSING OR BLANK
        if(category.getCategoryName() == null || category.getCategoryName().trim().isEmpty()){
            throw new IllegalArgumentException("Category Name required");
@@ -22,7 +22,9 @@ public class CategoryService {
            throw new IllegalArgumentException("Category Already exist");
        }
 //       SAVE AND RETURN
-       return categoryRepository.save(category);
+       Category saved = categoryRepository.save(category);
+       System.out.println(">>> SAVED with id: " + saved.getCategoryId());
+       return saved;
    }
 
 //   TO FETCH ALL CATEGORIES

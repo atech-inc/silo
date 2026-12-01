@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Record Movement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <h1>Record Stock Movement</h1>
+
+    <div th:if="${error}" th:text="${error}" class="alert alert-error"></div>
+
+    <form class="form-card" th:action="@{/movements/save}" th:object="${stockMovement}" method="post">
+        <div class="form-group">
+            <label>Product</label>
+            <select th:field="*{product.productId}">
+                <option value="">-- choose --</option>
+                <option th:each="p : ${products}" th:value="${p.productId}"
+                        th:text="${p.productName + ' (in stock: ' + p.quantityInStock + ')'}"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Movement type</label>
+            <select th:field="*{movementType}">
+                <option value="">-- choose --</option>
+                <option th:each="t : ${movementTypes}" th:value="${t}" th:text="${t}"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" min="1" th:field="*{quantity}">
+        </div>
+        <div class="form-group">
+            <label>Reference number</label>
+            <input type="text" th:field="*{referenceNumber}">
+        </div>
+        <div class="form-group">
+            <label>Notes</label>
+            <input type="text" th:field="*{notes}">
+        </div>
+        <div class="form-group">
+            <label>Recorded by</label>
+            <select th:field="*{user.userId}">
+                <option value="">-- choose --</option>
+                <option th:each="u : ${users}" th:value="${u.userId}"
+                        th:text="${u.firstName + ' ' + u.lastName}"></option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Save</button>
+            <a class="btn btn-light" th:href="@{/movements}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

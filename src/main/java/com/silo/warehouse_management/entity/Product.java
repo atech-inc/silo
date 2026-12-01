@@ -13,7 +13,7 @@ public class Product {
     private Integer productId;
     @Column(nullable = false)
     private String productName;
-    @Column(unique = true, nullable = false)
+    @Column(unique = true)
     private String sku;
     private String description;
     private double costPrice;
@@ -51,11 +51,11 @@ public class Product {
         this.supplier = supplier;
     }
 
-    public int getProductId() {
+    public Integer getProductId() {
         return productId;
     }
 
-    public void setProductId(int productId) {
+    public void setProductId(Integer productId) {
         this.productId = productId;
     }
 

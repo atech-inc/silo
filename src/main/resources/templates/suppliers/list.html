@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Suppliers</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <h1>Suppliers</h1>
+
+    <div th:if="${success}" th:text="${success}" class="alert alert-success"></div>
+    <div th:if="${error}" th:text="${error}" class="alert alert-error"></div>
+
+    <div class="toolbar">
+        <a class="btn" th:href="@{/suppliers/new}">+ Add supplier</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>ID</th><th>Name</th></tr>
+            <tr th:each="s : ${suppliers}">
+                <td th:text="${s.supplierId}"></td>
+                <td th:text="${s.supplierName}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(suppliers)}">
+                <td colspan="2" class="empty">No suppliers yet.</td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>
